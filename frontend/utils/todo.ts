@@ -1,8 +1,8 @@
 import axiosInstance from "./AxiosInstance";
 
-const createTodo = async (title: string) => {
+const createTodo = async (title: string, description: string) => {
   try {
-    const response = await axiosInstance.post("/createTodo", { title });        
+    const response = await axiosInstance.post("/createTodo", { title, description });
     return response.data;
   }
     catch (error) {     
@@ -21,9 +21,9 @@ const getTodos = async () => {
   }
 };
 
-const updateTodo = async (id: number, title:string) => {
+const updateTodo = async (id: number, title:string, description:string) => {
   try {
-    const response = await axiosInstance.put(`/updateTodo/${id}`, { title });
+    const response = await axiosInstance.put(`/updateTodo/${id}`, { title, description });
     return response.data;
     } catch (error) {
     console.error("Error updating todo:", error);

@@ -7,14 +7,15 @@ import prisma from "../db/db.config.js";
 export const createTodo = async( req , res) => {
 
    try {
-     const {title} = req.body;
+     const {title,description} = req.body;
         if(!title){
           return res.status(400).json({error: "Title is required"});
         }
 
         const newTodo = await prisma.todo.create({
             data:{
-                title
+                title,
+                description
             }
         });
         return res.status(201).json({message: "Todo created successfully", todo: newTodo});
@@ -44,14 +45,15 @@ export const getTodos = async (req , res) =>{
 export const updateTodo = async (req , res) =>{
     try {
         const {id} = req.params;
-        const {title} = req.body;
+        const {title,description} = req.body;
 
         const updatedTodo = await prisma.todo.update({
             where:{
                 id:Number(id)
             },
             data:{
-                title
+                title,
+                description
             }
         })
 
